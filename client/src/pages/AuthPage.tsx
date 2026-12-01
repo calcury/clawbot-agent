@@ -280,9 +280,9 @@ export const AuthPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8fafd] dark:bg-[#131314] flex flex-col items-center justify-center p-4 relative transition-colors">
+    <div className="h-dvh bg-[#f8fafd] dark:bg-[#131314] flex flex-col items-center p-3 sm:p-4 transition-colors">
       {/* 顶部右上角工具栏: 中英文切换 + 明暗主题切换 */}
-      <div className="absolute top-5 right-5 flex items-center gap-2 z-10">
+      <div className="w-full flex justify-end items-center gap-2 shrink-0 mb-2">
         <button
           type="button"
           onClick={() => setLanguage(language === 'zh' ? 'en' : 'zh')}
@@ -304,9 +304,9 @@ export const AuthPage: React.FC = () => {
       </div>
 
       {/* Google M3 Surface Card */}
-      <div className="max-w-md w-full bg-white dark:bg-[#1e1f20] rounded-3xl shadow-sm border border-gray-200/80 dark:border-neutral-800/80 p-8 sm:p-10 transition-colors">
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-600 dark:bg-blue-500 text-white mb-4 shadow-sm shadow-blue-500/30">
+      <div className="max-w-md w-full min-h-0 overflow-y-auto overscroll-contain [scrollbar-gutter:stable] bg-white dark:bg-[#1e1f20] rounded-3xl shadow-sm border border-gray-200/80 dark:border-neutral-800/80 p-5 sm:p-6 transition-colors">
+        <div className="text-center mb-4">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-blue-600 dark:bg-blue-500 text-white mb-2 shadow-sm shadow-blue-500/30">
             <CheckSquare className="w-7 h-7 stroke-[2.5]" />
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100 font-sans">
@@ -333,7 +333,7 @@ export const AuthPage: React.FC = () => {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-3">
           {!isReset && (
           <div>
             <label className="block text-xs font-semibold text-gray-700 dark:text-neutral-300 mb-1.5">
@@ -578,7 +578,7 @@ export const AuthPage: React.FC = () => {
           </button>
         </form>
 
-        <div className="mt-6 pt-5 border-t border-gray-100 dark:border-neutral-800 flex items-center justify-between text-xs sm:text-sm">
+        <div className="mt-4 pt-3 border-t border-gray-100 dark:border-neutral-800 flex items-center justify-between text-xs sm:text-sm">
           <span className="text-gray-500 dark:text-neutral-400">
             {isReset
               ? language === 'zh'
