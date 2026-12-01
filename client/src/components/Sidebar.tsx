@@ -100,7 +100,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <div>
               <div className="flex items-center gap-1.5 leading-none">
                 <span className="font-bold text-sm tracking-tight text-gray-900 dark:text-gray-100">
-                  Clawbot
+                  Planora
                 </span>
                 <span className="font-semibold text-xs text-blue-600 dark:text-blue-400">
                   Tasks

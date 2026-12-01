@@ -42,28 +42,28 @@ export function buildVerificationEmailContent(
   return {
     subject: isReset
       ? isEn
-        ? '[Clawbot] Password Reset Verification Code'
-        : '【Clawbot】重置密码验证码'
+        ? '[Planora] Password Reset Verification Code'
+        : '【Planora】重置密码验证码'
       : isEn
-      ? '[Clawbot] Email Registration Verification Code'
-      : '【Clawbot】邮箱注册验证码',
+      ? '[Planora] Email Registration Verification Code'
+      : '【Planora】邮箱注册验证码',
     subtitle: isEn
       ? 'WeChat Intelligent Task Planning & Dynamic Scheduling Console'
       : '微信智能日程规划与动态排程管理控制台',
     greeting: isEn ? 'Hello!' : '您好！',
     bodyDesc: isReset
       ? isEn
-        ? 'You requested to reset your <strong>Clawbot Tasks</strong> login password. Please enter the following 6-digit verification code on the password reset page:'
-        : '您正在通过邮箱验证码重置 <strong>Clawbot</strong> 账号的登录密码。请在重置密码页面输入下方 6 位数字验证码：'
+        ? 'You requested to reset your <strong>Planora</strong> login password. Please enter the following 6-digit verification code on the password reset page:'
+        : '您正在通过邮箱验证码重置 <strong>Planora</strong> 账号的登录密码。请在重置密码页面输入下方 6 位数字验证码：'
       : isEn
-      ? 'You are registering an account for <strong>Clawbot Tasks</strong>. Please enter the following 6-digit verification code on the registration page to complete your account activation:'
-      : '您正在注册 <strong>Clawbot</strong> 智能时间规划系统账号。请在注册页面输入下方 6 位数字验证码完成账号激活：',
+      ? 'You are registering an account for <strong>Planora</strong>. Please enter the following 6-digit verification code on the registration page to complete your account activation:'
+      : '您正在注册 <strong>Planora</strong> 智能时间规划系统账号。请在注册页面输入下方 6 位数字验证码完成账号激活：',
     notes: isEn
       ? '* This verification code is valid for 10 minutes. Please do not share it with anyone.<br/>* If this was not requested by you, please ignore this email.'
       : '* 验证码有效期为 10 分钟。请勿将验证码泄露给他人。<br/>* 如非您本人操作，请忽略此邮件。',
     footerText: isEn
-      ? 'Clawbot Agent · Automated WeChat Schedule Assistant'
-      : 'Clawbot Agent · 自动化微信日程协同助手',
+      ? 'Planora · Automated WeChat Schedule Assistant'
+      : 'Planora · 自动化微信日程协同助手',
   };
 }
 
@@ -164,12 +164,12 @@ export async function sendEmailVerificationCode(
   `).run(trimmedEmail, code, type, expiresAt);
   const challengeId = Number(insertRes.lastInsertRowid);
 
-  let senderFrom = `"Clawbot Tasks" <${user || 'noreply@clawbot.local'}>`;
+  let senderFrom = `"Planora" <${user || 'noreply@clawbot.local'}>`;
   if (from && from.trim() && user) {
     const trimmedFrom = from.trim();
     if (trimmedFrom.includes('<') && trimmedFrom.includes('>')) {
       const match = trimmedFrom.match(/^(.*?)\s*<([^>]+)>/);
-      const displayName = match?.[1]?.trim() || 'Clawbot Tasks';
+      const displayName = match?.[1]?.trim() || 'Planora';
       senderFrom = `"${displayName.replace(/"/g, '')}" <${user}>`;
     } else if (!trimmedFrom.includes('@')) {
       senderFrom = `"${trimmedFrom.replace(/"/g, '')}" <${user}>`;
@@ -192,7 +192,7 @@ export async function sendEmailVerificationCode(
     html: `
       <div style="max-width: 560px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
         <div style="background: linear-gradient(135deg, #2563eb, #1d4ed8); padding: 24px; text-align: center;">
-          <h1 style="color: #ffffff; margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.5px;">Clawbot Tasks</h1>
+          <h1 style="color: #ffffff; margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.5px;">Planora</h1>
           <p style="color: #dbeafe; margin: 6px 0 0 0; font-size: 13px;">${emailSubtitle}</p>
         </div>
         <div style="padding: 32px 24px; color: #1f2937;">

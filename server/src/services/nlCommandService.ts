@@ -134,8 +134,8 @@ function normalizeExactTrigger(text: string): string {
 
 function getHelpMessage(isActivation = false): string {
   const prefix = isActivation
-    ? `🎉【微信助手激活成功】\n欢迎使用 Clawbot 智能日程管家！\n外部推送通道已打通。\n\n⚠️ 重要须知：根据微信平台规则，外部机器人仅能在您发送消息后的 24 小时内主动下发提醒；请保持每 24 小时至少向我发送一条消息（如回复“查看日历”），以确保每日规划与任务提醒准时送达。\n\n`
-    : `📖【Clawbot 微信使用指南与指令集】\n\n`;
+    ? `🎉【微信助手激活成功】\n欢迎使用 Planora 智能日程管家！\n外部推送通道已打通。\n\n⚠️ 重要须知：根据微信平台规则，外部机器人仅能在您发送消息后的 24 小时内主动下发提醒；请保持每 24 小时至少向我发送一条消息（如回复“查看日历”），以确保每日规划与任务提醒准时送达。\n\n`
+    : `📖【Planora 微信使用指南与指令集】\n\n`;
 
   return (
     prefix +

@@ -626,7 +626,7 @@ export function exportDedicatedIcal(req: Request, res: Response): void {
   try {
     const icalContent = generateUserTodoIcal(user.id, user.username);
     res.setHeader('Content-Type', 'text/calendar; charset=utf-8');
-    res.setHeader('Content-Disposition', `attachment; filename="clawbot-${user.username}-todos.ics"`);
+    res.setHeader('Content-Disposition', `attachment; filename="planora-${user.username}-todos.ics"`);
     res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
     res.send(icalContent);
   } catch (err: any) {

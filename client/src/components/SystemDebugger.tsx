@@ -78,7 +78,7 @@ export const SystemDebugger: React.FC = () => {
   // Outbound test state
   const [outboundUserId, setOutboundUserId] = useState<number>(1);
   const [outboundMessage, setOutboundMessage] = useState<string>(
-    `${t('debug.test_msg_default', '【Clawbot 调试测试】您的微信双向通道测试成功！当前时间：')}${new Date().toLocaleTimeString(language === 'en' ? 'en-US' : 'zh-CN', { hour12: false })}`
+    `${t('debug.test_msg_default', '【Planora 调试测试】您的微信双向通道测试成功！当前时间：')}${new Date().toLocaleTimeString(language === 'en' ? 'en-US' : 'zh-CN', { hour12: false })}`
   );
   const [outboundLoading, setOutboundLoading] = useState<boolean>(false);
   const [outboundResult, setOutboundResult] = useState<any>(null);

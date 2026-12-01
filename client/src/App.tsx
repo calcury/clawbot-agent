@@ -75,7 +75,7 @@ const DashboardContent: React.FC = () => {
       <div className="min-h-screen bg-white dark:bg-[#1e1f20] flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
           <div className="animate-spin rounded-full h-8 w-8 border-3 border-blue-600 dark:border-blue-400 border-t-transparent"></div>
-          <span className="text-gray-500 dark:text-neutral-400 text-xs font-medium">Clawbot Tasks {t('common.loading', '加载中...')}</span>
+          <span className="text-gray-500 dark:text-neutral-400 text-xs font-medium">Planora {t('common.loading', '加载中...')}</span>
         </div>
       </div>
     );

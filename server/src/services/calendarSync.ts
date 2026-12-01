@@ -422,8 +422,8 @@ export function generateUserTodoIcal(userId: number, username: string): string {
   const alarmSeconds = Math.max(60, Number(settings?.reminder_before_start_minutes ?? 5) * 60);
 
   const cal = icalGenerator({
-    name: `${username} 的 Clawbot 智能待办日历`,
-    description: '由 Clawbot 微信助手与 oxoxox 四象限算法智能规划的待办日历',
+    name: `${username} 的 Planora 智能待办日历`,
+    description: '由 Planora 微信助手与 oxoxox 四象限算法智能规划的待办日历',
     timezone: tz,
   });
 
@@ -446,7 +446,7 @@ export function generateUserTodoIcal(userId: number, username: string): string {
     else if (b.isConcurrent) typeDesc = '任务属性：双线程任务（可与其他日程并行重叠）';
 
     const descLines = [
-      `【Clawbot × oxoxox 智能排程】`,
+      `【Planora × oxoxox 智能排程】`,
       `待办事项：${b.title}`,
       typeDesc,
       b.strategyLabel ? `排程策略：${b.strategyLabel}` : '',

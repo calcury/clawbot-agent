@@ -310,7 +310,7 @@ export const AuthPage: React.FC = () => {
             <CheckSquare className="w-7 h-7 stroke-[2.5]" />
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100 font-sans">
-            Clawbot Tasks
+            Planora
           </h1>
         </div>
 

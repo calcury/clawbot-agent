@@ -112,7 +112,7 @@ export async function sendTestMessage(req: AuthenticatedRequest, res: Response):
     settings.weixin_bot_token,
     settings.weixin_bot_id || '',
     settings.weixin_user_id,
-    '🎉 恭喜！您的微信已成功与 Clawbot 智能时间规划助手完成配对连接。\n您现在可以直接在此向我发送日常时间安排或任务需求了～',
+    '🎉 恭喜！您的微信已成功与 Planora 智能时间规划助手完成配对连接。\n您现在可以直接在此向我发送日常时间安排或任务需求了～',
     settings.weixin_context_token
   );
 

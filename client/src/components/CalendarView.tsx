@@ -1594,17 +1594,17 @@ export const CalendarView: React.FC<CalendarViewProps> = ({ onOpenMobileMenu, is
                 </span>
               </div>
               <div className="space-y-1 text-xs">
-                {/* Clawbot 主待办 */}
+                {/* Planora 主待办 */}
                 <div className="flex items-center justify-between h-8 px-2 rounded-lg hover:bg-gray-50 dark:hover:bg-[#282a2c] transition-colors">
                   <div className="flex items-center gap-2.5 truncate min-w-0">
                     <CalendarColorPicker
                       color={taskCalendarColor || '#3b82f6'}
-                      name={t('calendar.clawbot_schedule_title', 'Clawbot 待办日程')}
+                      name={t('calendar.clawbot_schedule_title', 'Planora 待办日程')}
                       onChange={(c) => void updateColor('tasks', c)}
                       onReset={() => void updateColor('tasks', null)}
                     />
                     <span className="text-gray-700 dark:text-[#c4c7c5] truncate font-medium select-none">
-                      {t('calendar.clawbot_schedule_title', 'Clawbot 待办日程')}
+                      {t('calendar.clawbot_schedule_title', 'Planora 待办日程')}
                     </span>
                   </div>
                 </div>
@@ -2211,10 +2211,10 @@ export const CalendarView: React.FC<CalendarViewProps> = ({ onOpenMobileMenu, is
               </button>
             </div>
 
-            {/* Clawbot 导出地址 */}
+            {/* Planora 导出地址 */}
             <div className="p-3 bg-gray-50 dark:bg-[#28292a] rounded-xl border border-gray-200/80 dark:border-[#444746]/80 space-y-1.5 text-xs">
               <label className="block font-semibold text-gray-700 dark:text-[#c4c7c5] text-[11px]">
-                {t('calendar.clawbot_export_desc', 'Clawbot 专属待办日历 (导出到 Apple / Google / Outlook)')}
+                {t('calendar.clawbot_export_desc', 'Planora 专属待办日历 (导出到 Apple / Google / Outlook)')}
               </label>
               <div className="flex items-center gap-2">
                 <input
@@ -2763,7 +2763,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({ onOpenMobileMenu, is
                   className="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold text-white uppercase tracking-wider"
                   style={{ backgroundColor: selectedItem.color }}
                 >
-                  {selectedItem.kind === 'task' ? `Clawbot · ${selectedItem.qName}` : t('calendar.external_subscribed_event', '外部订阅日程')}
+                  {selectedItem.kind === 'task' ? `Planora · ${selectedItem.qName}` : t('calendar.external_subscribed_event', '外部订阅日程')}
                 </span>
                 <h3 className="text-base font-bold text-gray-900 dark:text-gray-100">
                   {selectedItem.title}

@@ -676,7 +676,7 @@ export async function renderWeekCalendarImage(userId: number): Promise<Buffer> {
       <!-- Footer Bar -->
       <g transform="translate(${gridLeft}, ${gridTopY + gridH + 26})">
         <text x="4" y="0" font-size="10.5" fill="#94a3b8">
-          ✨ Clawbot 智能日程管家 · 周日历导出视图 (0:00 - 24:00) · 周一至周日在序
+          ✨ Planora 智能日程管家 · 周日历导出视图 (0:00 - 24:00) · 周一至周日在序
         </text>
         <text x="${gridW - 4}" y="0" text-anchor="end" font-size="10.5" font-family="monospace" fill="#94a3b8">
           ${formatInAccountTz(now, tz, { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })} 生成
@@ -826,7 +826,7 @@ export async function renderTodoListImage(userId: number): Promise<Buffer> {
       <!-- Footer -->
       <g transform="translate(40, ${height - 40})">
         <text x="20" y="16" fill="#64748b" font-size="12">💡 微信回复“安排任务 [内容]”即刻智能规划 · 回复“完成任务 [名称]”打勾完成</text>
-        <text x="700" y="16" fill="#64748b" font-size="12" text-anchor="end">Clawbot Tasks</text>
+        <text x="700" y="16" fill="#64748b" font-size="12" text-anchor="end">Planora</text>
       </g>
     </svg>
   `;
