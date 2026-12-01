@@ -280,9 +280,9 @@ export const AuthPage: React.FC = () => {
   };
 
   return (
-    <div className={`bg-[#f8fafd] dark:bg-[#131314] flex flex-col items-center transition-colors ${isRegister ? 'h-dvh p-3 sm:p-4' : 'min-h-screen justify-center p-4 relative'}`}>
+    <div className={`relative bg-[#f8fafd] dark:bg-[#131314] flex flex-col items-center transition-colors ${isRegister ? 'h-dvh px-3 sm:px-4 pt-16 pb-3 sm:pb-4' : 'min-h-screen justify-center p-4'}`}>
       {/* 顶部右上角工具栏: 中英文切换 + 明暗主题切换 */}
-      <div className={isRegister ? 'w-full flex justify-end items-center gap-2 shrink-0 mb-2' : 'absolute top-5 right-5 flex items-center gap-2 z-10'}>
+      <div className="absolute top-5 right-5 flex items-center gap-2 z-10">
         <button
           type="button"
           onClick={() => setLanguage(language === 'zh' ? 'en' : 'zh')}
