@@ -27,11 +27,6 @@ export function PasswordStrength({ password }: { password: string }) {
       <p className={`text-xs font-medium ${level.text}`}>
         {language === 'zh' ? '密码安全程度：' : 'Password strength: '}{label}
       </p>
-      <p className="text-xs text-gray-500 dark:text-neutral-400">
-        {language === 'zh'
-          ? '仅供参考，不影响提交。建议使用更长且混合大小写字母、数字和符号的密码。'
-          : 'Estimate only; does not affect submission. Prefer a longer password mixing uppercase and lowercase letters, numbers, and symbols.'}
-      </p>
     </div>
   );
 }
