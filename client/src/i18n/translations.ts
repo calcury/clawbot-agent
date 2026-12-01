@@ -132,7 +132,7 @@ export const translations: Record<Language, Record<string, string>> = {
     'set.tab_general_desc': '语言、默认视图与任务时长',
     'set.tab_appearance': '外观主题定制',
     'set.tab_appearance_desc': '深浅模式、主题配色与风格',
-    'set.tab_weixin': '微信 Planora 对接',
+    'set.tab_weixin': '微信 Clawbot 对接',
     'set.tab_weixin_desc': '扫码配对与微信消息通知',
     'set.tab_scheduler': '日程规划算法偏好',
     'set.tab_scheduler_desc': '作息时段与 24h 可视化',
@@ -244,7 +244,7 @@ export const translations: Record<Language, Record<string, string>> = {
     'appearance.density_compact_desc': '间距紧密，信息密集，可在单屏内呈现更多任务与日程项',
 
     // Settings - WeChat
-    'weixin.title': '微信 Planora 对接',
+    'weixin.title': '微信 Clawbot 对接',
     'weixin.subtitle': '扫码绑定个人微信，日程提醒、排程进度与长图预览将直接下发到手机微信',
     'weixin.connected': '已连接',
     'weixin.waiting_scan': '等待扫码配对',
@@ -261,7 +261,7 @@ export const translations: Record<Language, Record<string, string>> = {
     'weixin.guide_schedule': '微信排程：直接发送语音或文字（如：“明天下午3点到5点撰写财报”），自动语义提取并排入日历。',
     'weixin.guide_chat': '智能问答：支持随问随答，协助拆解待办、整理优先级与建议专注时段。',
     'weixin.qr_title': '微信扫码免密配对流程',
-    'weixin.qr_subtitle': '手机微信扫一扫即可配对微信 Planora，实现日程双向联动：',
+    'weixin.qr_subtitle': '手机微信扫一扫即可配对微信 Clawbot，实现日程双向联动：',
     'weixin.qr_step1': '手机打开微信，点击右上角【+】号选择【扫一扫】；',
     'weixin.qr_step2': '对准上方二维码扫码，并在手机微信上点击【确认绑定】；',
     'weixin.qr_step3': '配对完成后系统将自动开启微信消息监听与主动任务提醒服务。',
@@ -1164,7 +1164,7 @@ export const translations: Record<Language, Record<string, string>> = {
     'set.tab_general_desc': 'Language, default view & duration',
     'set.tab_appearance': 'Appearance & Theme',
     'set.tab_appearance_desc': 'Color mode, accent color & density',
-    'set.tab_weixin': 'WeChat Integration',
+    'set.tab_weixin': 'WeChat Clawbot Integration',
     'set.tab_weixin_desc': 'QR code pairing & WeChat notices',
     'set.tab_scheduler': 'Scheduler Algorithm',
     'set.tab_scheduler_desc': 'Working slots & 24h timeline',
@@ -1276,7 +1276,7 @@ export const translations: Record<Language, Record<string, string>> = {
     'appearance.density_compact_desc': 'Tighter margins and padding, displaying more tasks and events per screen',
 
     // Settings - WeChat
-    'weixin.title': 'WeChat Integration',
+    'weixin.title': 'WeChat Clawbot Integration',
     'weixin.subtitle': 'Pair personal WeChat to receive schedule alerts, progress updates and calendar screenshots directly',
     'weixin.connected': 'Connected',
     'weixin.waiting_scan': 'Waiting for QR Scan',
@@ -1293,7 +1293,7 @@ export const translations: Record<Language, Record<string, string>> = {
     'weixin.guide_schedule': 'Schedule Task: Send voice or text (e.g. "Draft report tomorrow 3pm to 5pm"), automatically parsed and scheduled.',
     'weixin.guide_chat': 'Smart Q&A: Ask questions anytime to break down tasks, set priorities, and suggest focus blocks.',
     'weixin.qr_title': 'WeChat QR Code Pairing Process',
-    'weixin.qr_subtitle': 'Scan with mobile WeChat to link Planora for two-way schedule synchronization:',
+    'weixin.qr_subtitle': 'Scan with mobile WeChat to link Clawbot for two-way schedule synchronization:',
     'weixin.qr_step1': 'Open WeChat on mobile, tap [+] in top right corner and select [Scan];',
     'weixin.qr_step2': 'Scan the QR code above and tap [Confirm] on your phone;',
     'weixin.qr_step3': 'The system will activate WeChat message listening and automated reminders automatically.',
