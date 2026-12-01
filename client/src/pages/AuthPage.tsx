@@ -380,9 +380,8 @@ export const AuthPage: React.FC = () => {
               )}
             </div>
 
-            {/* 预留固定高度提示区域，避免显示查重状态时改变布局高度 (防止 CLS 抖动) */}
-            {isRegister && (
-              <div className="h-5 mt-1.5 flex items-center text-xs overflow-hidden">
+            {isRegister && usernameStatus.status !== 'idle' && (
+              <div className="mt-1.5 flex items-center text-xs" role="status" aria-live="polite">
                 {usernameStatus.status === 'checking' && (
                   <p className="text-gray-400 dark:text-neutral-500 flex items-center gap-1.5 animate-fadeIn">
                     <RefreshCw className="w-3.5 h-3.5 animate-spin text-blue-500 shrink-0" />
