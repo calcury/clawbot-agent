@@ -230,6 +230,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onOpenMobileMenu }) 
   const [showPassword, setShowPassword] = useState(false);
   const [changingPassword, setChangingPassword] = useState(false);
   const [passwordError, setPasswordError] = useState<string | null>(null);
+  const passwordsMismatch = newPassword !== confirmPassword;
+  const showPasswordMismatch = passwordsMismatch && confirmPassword.length > 0;
   const [passwordSuccess, setPasswordSuccess] = useState<string | null>(null);
 
   // 注销账号状态
@@ -1305,17 +1307,24 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onOpenMobileMenu }) 
                         type={showPassword ? 'text' : 'password'}
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
+                        aria-invalid={showPasswordMismatch}
+                        aria-describedby={showPasswordMismatch ? 'settings-password-mismatch' : undefined}
                         placeholder={t('account.confirm_password_placeholder')}
                         minLength={6}
                         className="w-full px-3 py-2 text-xs bg-white dark:bg-[#1e1f20] border border-gray-300 dark:border-neutral-700 text-gray-900 dark:text-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition"
                       />
+                      {showPasswordMismatch && (
+                        <p id="settings-password-mismatch" role="status" className="mt-1.5 text-xs text-red-600 dark:text-red-400">
+                          {t('account.password_mismatch')}
+                        </p>
+                      )}
                     </div>
                   </div>
 
                   <div className="flex justify-end pt-1">
                     <button
                       type="submit"
-                      disabled={changingPassword || !oldPassword || !newPassword}
+                      disabled={changingPassword || !oldPassword || !newPassword || passwordsMismatch}
                       className="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 active:scale-98 text-white text-xs font-semibold rounded-xl shadow-xs transition disabled:opacity-50 cursor-pointer"
                     >
                       {changingPassword ? t('account.updating_password') : t('account.change_password_btn')}

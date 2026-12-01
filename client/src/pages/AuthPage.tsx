@@ -32,6 +32,8 @@ export const AuthPage: React.FC = () => {
   const [code, setCode] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const passwordsMismatch = (isRegister || isReset) && password !== confirmPassword;
+  const showPasswordMismatch = passwordsMismatch && confirmPassword.length > 0;
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
@@ -522,17 +524,24 @@ export const AuthPage: React.FC = () => {
                   type="password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
+                  aria-invalid={showPasswordMismatch}
+                  aria-describedby={showPasswordMismatch ? 'auth-password-mismatch' : undefined}
                   placeholder={language === 'zh' ? '请再次输入密码' : 'Confirm your password'}
                   className="w-full pl-10 pr-4 py-2.5 bg-gray-50 dark:bg-[#28292a] border border-gray-200 dark:border-neutral-700 text-gray-900 dark:text-gray-100 rounded-2xl focus:bg-white dark:focus:bg-[#232425] outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 text-sm font-medium transition"
                   required
                 />
               </div>
+              {showPasswordMismatch && (
+                <p id="auth-password-mismatch" role="status" className="mt-1.5 text-xs text-red-600 dark:text-red-400">
+                  {language === 'zh' ? '两次输入的密码不一致' : 'Passwords do not match'}
+                </p>
+              )}
             </div>
           )}
 
           <button
             type="submit"
-            disabled={loading || (isRegister && usernameStatus.status === 'taken')}
+            disabled={loading || passwordsMismatch || (isRegister && usernameStatus.status === 'taken')}
             className="w-full mt-2 py-3 bg-blue-600 hover:bg-blue-700 active:scale-98 text-white rounded-full font-medium text-sm shadow-sm flex items-center justify-center gap-2 transition disabled:opacity-50 cursor-pointer"
           >
             {loading ? (
