@@ -510,7 +510,7 @@ export const AuthPage: React.FC = () => {
                 required
               />
             </div>
-            <PasswordStrength password={password} />
+            {(isRegister || isReset) && <PasswordStrength password={password} />}
           </div>
 
           {(isRegister || isReset) && (
