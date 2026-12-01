@@ -51,7 +51,7 @@ export const AuthPage: React.FC = () => {
 
   // 用户名实时查重状态
   const [usernameStatus, setUsernameStatus] = useState<{
-    status: 'idle' | 'checking' | 'available' | 'taken' | 'too_short';
+    status: 'idle' | 'checking' | 'available' | 'taken' | 'too_short' | 'invalid';
     message: string;
   }>({ status: 'idle', message: '' });
 
@@ -67,8 +67,13 @@ export const AuthPage: React.FC = () => {
     }
 
     const trimmed = username.trim();
-    if (!trimmed) {
+    if (!username) {
       setUsernameStatus({ status: 'idle', message: '' });
+      return;
+    }
+
+    if (!/^[A-Za-z0-9@._-]+$/.test(username)) {
+      setUsernameStatus({ status: 'invalid', message: language === 'zh' ? '用户名只能包含字母、数字和 - _ @ .' : 'Username can only contain letters, numbers, and - _ @ .' });
       return;
     }
 
@@ -82,12 +87,14 @@ export const AuthPage: React.FC = () => {
 
     setUsernameStatus((prev) => ({ ...prev, status: 'checking' }));
 
+    let cancelled = false;
     const timer = setTimeout(async () => {
       try {
         const res = await api.get('/auth/check-username', {
           params: { username: trimmed },
         });
 
+        if (cancelled) return;
         if (res.data.available) {
           setUsernameStatus({
             status: 'available',
@@ -102,12 +109,13 @@ export const AuthPage: React.FC = () => {
           });
         }
       } catch (err) {
+        if (cancelled) return;
         console.error('检查用户名重复失败:', err);
         setUsernameStatus({ status: 'idle', message: '' });
       }
     }, 300);
 
-    return () => clearTimeout(timer);
+    return () => { cancelled = true; clearTimeout(timer); };
   }, [username, isRegister, language]);
 
   useEffect(() => {
@@ -184,6 +192,10 @@ export const AuthPage: React.FC = () => {
     }
 
     if (isRegister) {
+      if (!/^[A-Za-z0-9@._-]+$/.test(username)) {
+        setError(language === 'zh' ? '用户名只能包含字母、数字和 - _ @ .' : 'Username can only contain letters, numbers, and - _ @ .');
+        return;
+      }
       if (username.trim().length < 3) {
         setError(language === 'zh' ? '用户名至少需要 3 位字符' : 'Username must be at least 3 characters');
         return;
@@ -350,7 +362,7 @@ export const AuthPage: React.FC = () => {
                     : 'Enter username or email'
                 }
                 className={`w-full pl-10 pr-9 py-2.5 bg-gray-50 dark:bg-[#28292a] border text-gray-900 dark:text-gray-100 rounded-2xl focus:bg-white dark:focus:bg-[#232425] outline-none text-sm font-medium transition ${
-                  isRegister && usernameStatus.status === 'taken'
+                  isRegister && (usernameStatus.status === 'taken' || usernameStatus.status === 'invalid')
                     ? 'border-rose-500 dark:border-rose-500 focus:ring-2 focus:ring-rose-500/20'
                     : isRegister && usernameStatus.status === 'available'
                     ? 'border-emerald-500 dark:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20'
@@ -389,7 +401,7 @@ export const AuthPage: React.FC = () => {
                     <span>{usernameStatus.message}</span>
                   </p>
                 )}
-                {usernameStatus.status === 'too_short' && (
+                {(usernameStatus.status === 'too_short' || usernameStatus.status === 'invalid') && (
                   <p className="text-amber-600 dark:text-amber-400 flex items-center gap-1.5 animate-fadeIn">
                     <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                     <span>{usernameStatus.message}</span>
@@ -541,7 +553,7 @@ export const AuthPage: React.FC = () => {
 
           <button
             type="submit"
-            disabled={loading || passwordsMismatch || (isRegister && usernameStatus.status === 'taken')}
+            disabled={loading || passwordsMismatch || (isRegister && (usernameStatus.status === 'taken' || !/^[A-Za-z0-9@._-]+$/.test(username)))}
             className="w-full mt-2 py-3 bg-blue-600 hover:bg-blue-700 active:scale-98 text-white rounded-full font-medium text-sm shadow-sm flex items-center justify-center gap-2 transition disabled:opacity-50 cursor-pointer"
           >
             {loading ? (

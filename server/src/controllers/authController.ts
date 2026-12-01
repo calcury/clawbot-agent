@@ -135,12 +135,16 @@ export function resetPassword(req: Request, res: Response): void {
 }
 
 export function checkUsername(req: Request, res: Response): void {
-  const username = String(req.query.username || '').trim();
+  const username = String(req.query.username || '');
   if (!username) {
     res.status(400).json({ available: false, message: '请输入用户名' });
     return;
   }
 
+  if (!/^[A-Za-z0-9@._-]+$/.test(username)) {
+    res.json({ available: false, message: '用户名只能包含字母、数字和 - _ @ .' });
+    return;
+  }
   if (username.length < 3) {
     res.json({ available: false, message: '用户名至少需要 3 位字符' });
     return;
@@ -159,6 +163,11 @@ export function register(req: Request, res: Response): void {
 
   if (!username || !password || typeof username !== 'string' || typeof password !== 'string') {
     res.status(400).json({ error: '请提供有效的账号和密码' });
+    return;
+  }
+
+  if (!/^[A-Za-z0-9@._-]+$/.test(username)) {
+    res.status(400).json({ error: '用户名只能包含字母、数字和 - _ @ .' });
     return;
   }
 
