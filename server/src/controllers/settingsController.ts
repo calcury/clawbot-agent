@@ -92,6 +92,13 @@ export function updateSettings(req: AuthenticatedRequest, res: Response): void {
   const userId = req.user!.id;
   const body = req.body || {};
 
+  for (const field of ['llm_price_input', 'llm_price_output', 'llm_price_cache_hit', 'llm_temperature']) {
+    if (body[field] !== undefined && (typeof body[field] !== 'number' || !Number.isFinite(body[field]) || body[field] < 0 || (field === 'llm_temperature' && body[field] > 2))) {
+      res.status(400).json({ error: field === 'llm_temperature' ? 'Temperature 必须在 0 到 2 之间' : '计费单价必须为非负数' });
+      return;
+    }
+  }
+
   const existing = db.prepare('SELECT * FROM user_settings WHERE user_id = ?').get(userId) as UserSettings | undefined;
   if (body.expected_updated_at && existing && existing.updated_at !== body.expected_updated_at) {
     res.status(409).json({
@@ -232,6 +239,14 @@ export function updateSettings(req: AuthenticatedRequest, res: Response): void {
     nextTimezone
   );
 
+  db.prepare('UPDATE user_settings SET llm_price_input = ?, llm_price_output = ?, llm_price_cache_hit = ?, llm_temperature = ? WHERE user_id = ?').run(
+    body.llm_price_input ?? existing?.llm_price_input ?? 0,
+    body.llm_price_output ?? existing?.llm_price_output ?? 0,
+    body.llm_price_cache_hit ?? existing?.llm_price_cache_hit ?? 0,
+    body.llm_temperature ?? existing?.llm_temperature ?? 1,
+    userId
+  );
+
   if (schedulingChanged) {
     try {
       replanUserTasks(userId);
@@ -260,6 +275,16 @@ export function regenerateWebhookToken(req: AuthenticatedRequest, res: Response)
 export async function testLlmApiKey(req: AuthenticatedRequest, res: Response): Promise<void> {
   const userId = req.user!.id;
   const { llm_endpoint, llm_api_key, llm_model } = req.body;
+  const rateFields = ['llm_price_input', 'llm_price_output', 'llm_price_cache_hit'] as const;
+  if (rateFields.some(field => req.body[field] !== undefined && (typeof req.body[field] !== 'number' || !Number.isFinite(req.body[field]) || req.body[field] < 0))) {
+    res.status(400).json({ success: false, error: '计费单价必须为非负数' });
+    return;
+  }
+  const testRates = rateFields.every(field => req.body[field] !== undefined) ? {
+    cacheMissPerMillion: req.body.llm_price_input,
+    outputPerMillion: req.body.llm_price_output,
+    cacheHitPerMillion: req.body.llm_price_cache_hit,
+  } : undefined;
 
   const endpoint = llm_endpoint || 'https://api.deepseek.com/v1';
   let apiKey = llm_api_key;
@@ -288,7 +313,7 @@ export async function testLlmApiKey(req: AuthenticatedRequest, res: Response): P
 
     let usageNote = '';
     if (testRes.usage) {
-      const rec = recordApiUsage(userId, llm_model || 'deepseek-chat', testRes.usage, 'key_test', false);
+      const rec = recordApiUsage(userId, llm_model || 'deepseek-chat', testRes.usage, 'key_test', false, undefined, testRates);
       if (rec) {
         usageNote = ` (消耗 ${rec.totalTokens} Tokens，折合 ¥${rec.costCny.toFixed(6)})`;
       }
@@ -312,8 +337,8 @@ export async function testLlmApiKey(req: AuthenticatedRequest, res: Response): P
 
 export function getLlmUsage(req: AuthenticatedRequest, res: Response): void {
   const userId = req.user!.id;
-  const settings = db.prepare('SELECT llm_model FROM user_settings WHERE user_id = ?').get(userId) as any;
-  const model = settings?.llm_model || 'deepseek-chat';
+  const settings = db.prepare('SELECT api_mode, llm_model FROM user_settings WHERE user_id = ?').get(userId) as any;
+  const model = settings?.api_mode === 'custom' ? settings.llm_model : getGlobalApiConfig().api1.model;
   const stats = getUserUsageStats(userId, model);
   res.json({
     success: true,

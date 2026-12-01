@@ -514,11 +514,19 @@ export function recordApiUsage(
   usage: any,
   requestType: string = 'weixin_chat',
   isOfficial: boolean = false,
-  requestId?: string
+  requestId?: string,
+  customRates?: ModelPricingPeriod['rates']
 ): ApiUsageRecord | null {
   if (!usage || !userId) return null;
 
-  const { isPeak, rates } = getModelPricingPeriod(new Date(), model, isOfficial);
+  const period = getModelPricingPeriod(new Date(), model, isOfficial);
+  const customSettings = !isOfficial ? db.prepare('SELECT llm_price_input, llm_price_output, llm_price_cache_hit FROM user_settings WHERE user_id = ?').get(userId) as any : null;
+  const isPeak = isOfficial ? period.isPeak : false;
+  const rates = isOfficial ? period.rates : customRates ?? {
+    cacheMissPerMillion: parseNonNegativeRate(customSettings?.llm_price_input, 0),
+    outputPerMillion: parseNonNegativeRate(customSettings?.llm_price_output, 0),
+    cacheHitPerMillion: parseNonNegativeRate(customSettings?.llm_price_cache_hit, 0),
+  };
   const calc = calculateUsageCost(usage, rates);
 
   try {
@@ -616,7 +624,18 @@ export interface UserUsageStats {
  * 查询指定用户的用量统计汇总与前 1天/7天/30天 价格曲线数据（仅查询未隐藏的个人记录）
  */
 export function getUserUsageStats(userId: number, currentModel: string = 'deepseek-chat'): UserUsageStats {
-  const currentStatus = getModelPricingPeriod(new Date(), currentModel);
+  const settings = db.prepare('SELECT api_mode, llm_price_input, llm_price_output, llm_price_cache_hit FROM user_settings WHERE user_id = ?').get(userId) as any;
+  const currentStatus = getModelPricingPeriod(new Date(), currentModel, true);
+  if (settings?.api_mode === 'custom') {
+    currentStatus.isDeepSeek = false;
+    currentStatus.isPeak = false;
+    currentStatus.periodLabel = '自定义单价';
+    currentStatus.rates = {
+      cacheMissPerMillion: parseNonNegativeRate(settings.llm_price_input, 0),
+      outputPerMillion: parseNonNegativeRate(settings.llm_price_output, 0),
+      cacheHitPerMillion: parseNonNegativeRate(settings.llm_price_cache_hit, 0),
+    };
+  }
 
   try {
     const agg = db.prepare(`

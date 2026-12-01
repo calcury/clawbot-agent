@@ -186,6 +186,10 @@ export function initDatabase() {
   };
   addCol('calendar_color', 'TEXT', 'NULL');
   addCol('api_mode', 'TEXT', "'official'");
+  addCol('llm_price_input', 'REAL', '0');
+  addCol('llm_price_output', 'REAL', '0');
+  addCol('llm_price_cache_hit', 'REAL', '0');
+  addCol('llm_temperature', 'REAL', '1');
   addCol('weixin_connected', 'INTEGER', '0');
   addCol('weixin_bot_token', 'TEXT', "''");
   addCol('weixin_bot_id', 'TEXT', "''");

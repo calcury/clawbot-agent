@@ -28,6 +28,10 @@ export interface UserSettings {
   llm_endpoint: string;
   llm_api_key: string;
   llm_model: string;
+  llm_price_input?: number;
+  llm_price_output?: number;
+  llm_price_cache_hit?: number;
+  llm_temperature?: number;
   clawbot_webhook_token: string;
   clawbot_outbound_url: string;
   clawbot_outbound_key: string;

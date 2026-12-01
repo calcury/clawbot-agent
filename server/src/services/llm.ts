@@ -28,6 +28,7 @@ export interface EffectiveLlmConfig {
   userBalance: number;
   isOfficial: boolean;
   timezone: string;
+  temperature: number;
 }
 
 export type LlmCompletionExecutor = (params: {
@@ -95,6 +96,7 @@ export function getEffectiveLlmConfig(userId: number, userSettings?: UserSetting
       userBalance,
       isOfficial: false,
       timezone,
+      temperature: settings?.llm_temperature ?? 1,
     };
   }
 
@@ -120,6 +122,7 @@ export function getEffectiveLlmConfig(userId: number, userSettings?: UserSetting
     userBalance,
     isOfficial: true,
     timezone,
+    temperature: settings?.llm_temperature ?? 1,
   };
 }
 
@@ -199,7 +202,7 @@ export async function invokeLlmWithFailover(params: {
         apiKey: node.apiKey,
         model: node.model,
         messages: params.messages,
-        temperature: params.temperature ?? 0.1,
+        temperature: config.temperature,
         responseFormatJson: params.responseFormatJson ?? true,
         timeoutMs: params.timeoutMs ?? (isBackup ? 22000 : 18000),
       });

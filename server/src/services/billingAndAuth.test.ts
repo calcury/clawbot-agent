@@ -30,6 +30,23 @@ describe('Parallel Track: Failover, Zero Pricing, Billing Ledger, Redemption, Dr
     cleanup();
   });
 
+  it('uses personal rates for custom DeepSeek usage and the configured temperature for GPT', async () => {
+    const userId = seedTestUser({ username: 'custom_rates', apiMode: 'custom' }).userId;
+    db.prepare("UPDATE user_settings SET llm_api_key = 'test-key', llm_model = 'deepseek-chat', llm_price_input = 2, llm_price_output = 8, llm_price_cache_hit = 0.5 WHERE user_id = ?").run(userId);
+    const temperatures: number[] = [];
+    setLlmExecutorForTest(async ({ temperature }) => {
+      temperatures.push(temperature);
+      return { content: 'ok', usage: { prompt_tokens: 1000000, completion_tokens: 1000000, prompt_cache_hit_tokens: 400000 } };
+    });
+    const first = await invokeLlmWithFailover({ userId, purpose: 'test', messages: [{ role: 'user', content: 'hi' }], temperature: 0.1 });
+    assert.equal(first.costCny, 9.4);
+    assert.deepEqual(getUserUsageStats(userId).currentStatus.rates, { cacheMissPerMillion: 2, outputPerMillion: 8, cacheHitPerMillion: 0.5 });
+    db.prepare("UPDATE user_settings SET llm_model = 'gpt-5', llm_temperature = 0.7, llm_price_cache_hit = 0 WHERE user_id = ?").run(userId);
+    const second = await invokeLlmWithFailover({ userId, purpose: 'test', messages: [{ role: 'user', content: 'hi' }], temperature: 0.1 });
+    assert.equal(second.costCny, 9.2);
+    assert.deepEqual(temperatures, [1, 0.7]);
+  });
+
   it('persists global config in SQLite with monotonic version, preserves zero pricing, and fails over primary -> backup (A07, A10, A11)', async () => {
     const vBefore = getGlobalApiConfig().configVersion;
     const saved = saveGlobalApiConfig({

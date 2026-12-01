@@ -283,6 +283,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onOpenMobileMenu }) 
   const [llmEndpoint, setLlmEndpoint] = useState('https://api.deepseek.com/v1');
   const [llmApiKey, setLlmApiKey] = useState('');
   const [llmModel, setLlmModel] = useState('deepseek-chat');
+  const [llmPriceInput, setLlmPriceInput] = useState('0');
+  const [llmPriceOutput, setLlmPriceOutput] = useState('0');
+  const [llmPriceCache, setLlmPriceCache] = useState('0');
+  const [llmTemperature, setLlmTemperature] = useState('1');
 
   // Preferences: Manual Work Slots
   const [workSlotsText, setWorkSlotsText] = useState('00:00-02:00, 13:00-18:00');
@@ -318,6 +322,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onOpenMobileMenu }) 
   });
 
   const handleTestLlmKey = async () => {
+    if ([llmPriceInput, llmPriceOutput, llmPriceCache].some(value => value.trim() === '' || !Number.isFinite(Number(value)) || Number(value) < 0)) {
+      setLlmTestResult({ success: false, msg: language === 'zh' ? '请填写有效的非负计费单价' : 'Enter valid non-negative rates' });
+      return;
+    }
     if (!llmApiKey.trim()) {
       alert(t('settings.deepseek_key_prompt', '请先输入 DeepSeek API Key'));
       return;
@@ -329,6 +337,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onOpenMobileMenu }) 
         llm_endpoint: llmEndpoint,
         llm_api_key: llmApiKey,
         llm_model: llmModel,
+        llm_price_input: Number(llmPriceInput),
+        llm_price_output: Number(llmPriceOutput),
+        llm_price_cache_hit: Number(llmPriceCache),
       });
       setLlmTestResult({ success: true, msg: res.data.message || t('settings.deepseek_key_valid', 'API Key 验证有效！') });
       setLlmApiKeyValid(true);
@@ -569,6 +580,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onOpenMobileMenu }) 
           setLlmApiKeyValid(true);
         }
         setLlmModel(settings.llm_model || 'deepseek-chat');
+        setLlmPriceInput(String(settings.llm_price_input ?? 0));
+        setLlmPriceOutput(String(settings.llm_price_output ?? 0));
+        setLlmPriceCache(String(settings.llm_price_cache_hit ?? 0));
+        setLlmTemperature(String(settings.llm_temperature ?? 1));
 
         // Weixin status
         setWxConnected(Boolean(settings.weixin_connected));
@@ -725,6 +740,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onOpenMobileMenu }) 
   useEffect(() => {
     if (!isInitialLoadDone.current) return;
     if (parsedSlotsInfo.error) return;
+    if ([llmPriceInput, llmPriceOutput, llmPriceCache, llmTemperature].some(value => value.trim() === '' || !Number.isFinite(Number(value)) || Number(value) < 0) || Number(llmTemperature) > 2) return;
 
     const timer = setTimeout(async () => {
       try {
@@ -734,6 +750,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onOpenMobileMenu }) 
           llm_endpoint: llmEndpoint,
           llm_api_key: llmApiKey,
           llm_model: llmModel,
+          llm_price_input: Number(llmPriceInput),
+          llm_price_output: Number(llmPriceOutput),
+          llm_price_cache_hit: Number(llmPriceCache),
+          llm_temperature: Number(llmTemperature),
           work_slots: parsedSlotsInfo.slots,
           task_buffer_minutes: Number(taskBuffer),
           reminder_before_start_minutes: Number(remindStart),
@@ -760,6 +780,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onOpenMobileMenu }) 
     llmEndpoint,
     llmApiKey,
     llmModel,
+    llmPriceInput,
+    llmPriceOutput,
+    llmPriceCache,
+    llmTemperature,
     workSlotsText,
     taskBuffer,
     remindStart,
@@ -2361,6 +2385,28 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onOpenMobileMenu }) 
                     )}
                   </div>
                 )}
+
+                {apiMode === 'custom' && (
+                  <div className="space-y-2">
+                    <label className="block font-bold">{language === 'zh' ? '自定义计费（元 / 百万 Tokens）' : 'Custom rates (CNY / million tokens)'}</label>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      {([
+                        [language === 'zh' ? '输入（缓存未命中）' : 'Input (cache miss)', llmPriceInput, setLlmPriceInput],
+                        [language === 'zh' ? '输出' : 'Output', llmPriceOutput, setLlmPriceOutput],
+                        [language === 'zh' ? '缓存命中' : 'Cache hit', llmPriceCache, setLlmPriceCache],
+                      ] as const).map(([label, value, setValue]) => (
+                        <label key={label} className="space-y-1 block">
+                          <span>{label}</span>
+                          <input type="number" min="0" step="any" value={value} onChange={e => setValue(e.target.value)} className="w-full px-3 py-2 bg-white dark:bg-[#1e1f20] border border-gray-300 dark:border-neutral-700 rounded-xl" />
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                <label className="space-y-1 block">
+                  <span className="font-bold">Temperature (0–2)</span>
+                  <input type="number" min="0" max="2" step="0.1" value={llmTemperature} onChange={e => setLlmTemperature(e.target.value)} className="w-full px-3 py-2 bg-white dark:bg-[#1e1f20] border border-gray-300 dark:border-neutral-700 rounded-xl" />
+                </label>
 
                 {/* 用量与资费监控卡片 */}
                 <div className="pt-6 border-t border-gray-100 dark:border-neutral-800 space-y-4">
