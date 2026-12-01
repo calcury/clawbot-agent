@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { QRCodeSVG } from 'qrcode.react';
 import { CostCurveChart } from './CostCurveChart';
+import { PasswordStrength } from './PasswordStrength';
 import {
   User,
   Sliders,
@@ -1293,6 +1294,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onOpenMobileMenu }) 
                         minLength={6}
                         className="w-full px-3 py-2 text-xs bg-white dark:bg-[#1e1f20] border border-gray-300 dark:border-neutral-700 text-gray-900 dark:text-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition"
                       />
+                      <PasswordStrength password={newPassword} />
                     </div>
 
                     <div>

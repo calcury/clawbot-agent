@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { api } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import { PasswordStrength } from '../components/PasswordStrength';
 import {
   Lock,
   User as UserIcon,
@@ -501,6 +502,7 @@ export const AuthPage: React.FC = () => {
                 required
               />
             </div>
+            <PasswordStrength password={password} />
           </div>
 
           {(isRegister || isReset) && (
